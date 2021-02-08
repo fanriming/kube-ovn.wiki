@@ -55,7 +55,8 @@ metadata:
   namespace: kube-system
 data:
   enable-vpc-nat-gw: "true"
-  external-gw-nic: "eth1"               # The nic that will be will be used to carry external traffic
+  nic: "eth1"               # The nic that will be will be used to carry external traffic
+  vlan: "0"
 ```
 ## NAT 网关 deployment 初始化脚本
 ```
