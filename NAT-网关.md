@@ -47,7 +47,16 @@ type DnatRule struct {
 前提条件：部署 multus-cni & macvlan cni 
 
 configmap vpc-nat-gw-config 配置指定出网网卡？
-
+```
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ovn-vpc-nat-gw-config
+  namespace: kube-system
+data:
+  enable-vpc-nat-gw: "true"
+  external-gw-nic: "eth1"               # The nic that will be will be used to carry external traffic
+```
 ## NAT 网关 deployment 初始化脚本
 ```
 # 添加静态规则
@@ -69,7 +78,7 @@ iptables -t nat -A SNAT_FILTER -j USER_SNAT       # 用户 SNAT 条目规则链�
 
 # Controller 逻辑
 ## watch vpc_nat_gateway crd
-AddOrUpdateNatGateway: Check or create vpc nat gateway deployment.
+addOrUpdateNatGateway: Check or create vpc nat gateway deployment.
 
 ## watch gateway pod 
 addOrUpdateEvent: Compare POD annotations with the CR definitions of nat rule, then update iptables rule in pod.
