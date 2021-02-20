@@ -84,15 +84,14 @@ addOrUpdateNatGateway: Check or create vpc nat gateway deployment.
 ## watch gateway pod 
 addOrUpdateEvent: Compare POD annotations with the CR definitions of nat rule, then update iptables rule in pod.
 
-VPC external NAT gateway
-What is VPC external NAT gateway
+# VPC external NAT gateway
+## What is VPC external NAT gateway
 Previously, the custom VPC could not communicate with the external network, the 'VPC external NAT gateway solves this problem.
 The Controller creates the NAT Gateway Deployment based on the definition, and then you can configure Floating IP or port forwarding for the container via the NAT gateway.
-
-How to use
+## How to use
 First, you need to confirm that Multus-CNI and macvlan CNI have been installed. Then we start to config the VPC NAT gateway.
-
-1. Config and enable the feature
+### 1. Config and enable the feature
+```
 kind: ConfigMap
 apiVersion: v1
 metadata:
@@ -101,9 +100,10 @@ metadata:
 data:
   enable-vpc-nat-gw: 'true'
   nic: eth1
-Controller will check this configmap and create network attachment definition.
-
-2. Create VPC NAT gateway
+```
+Controller will check this configmap and  create network attachment definition.
+### 2. Create VPC NAT gateway
+```
 kind: VpcNatGateway
 apiVersion: kubeovn.io/v1
   name: ngw
@@ -130,7 +130,9 @@ spec:
   # subnet in vpc
   subnet: sn
   vpc: test
-3. Add static route to VPC
+```
+### 3. Add static route to VPC
+```
 kind: Vpc
 apiVersion: kubeovn.io/v1
 metadata:
@@ -140,3 +142,4 @@ spec:
     - cidr: 0.0.0.0/0
       nextHopIP: 10.17.0.254
       policy: policyDst
+```
