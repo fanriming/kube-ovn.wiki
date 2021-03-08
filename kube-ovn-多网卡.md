@@ -1,4 +1,5 @@
 # Create a Kube-OVN subnet
+和常规一致
 ```
 apiVersion: kubeovn.io/v1
 kind: Subnet
