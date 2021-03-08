@@ -42,7 +42,7 @@ For allocation from the specified subnet:
     attachnet.default.ovn.kubernetes.io/logical_switch: my-subnet
 ...
 ```
-For allocation from the static ip, just add the k8s.v1.cni.cncf.io/networks:
+For allocation from the static ip:
 ```
 ...
   annotations:
