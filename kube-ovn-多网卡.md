@@ -52,3 +52,7 @@ For allocation from the static ip:
     attachnet.default.ovn.kubernetes.io/ip_address: 172.17.0.20
 ...
 ```
+
+# 开发子任务
+1. pod annotation 分配网络
+2. cni 插件
