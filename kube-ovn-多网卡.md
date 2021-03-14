@@ -22,7 +22,9 @@ metadata:
 spec:
   config: '{
       "cniVersion": "0.3.0",
-      "type": "kube-ovn"
+      "type": "kube-ovn",
+      "server_socket": "/run/openvswitch/kube-ovn-daemon.sock",
+      "provider": "attachnet.default.ovn"
     }'
 ```
 type: Should be kube-ovn to invoke Kube-OVN plugin to fetch the subnet
